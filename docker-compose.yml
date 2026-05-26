@@ -1,13 +1,11 @@
-version: '3.8'
-
 services:
   app:
     build: ./app
     container_name: devops-app
     ports:
       - "3000:5000"
-    environment:
-      - DATABASE_URL=postgresql://admin:password123@db:5432/devopsdb
+    env_file:
+      - .env
     depends_on:
       - db
     restart: always
@@ -15,10 +13,8 @@ services:
   db:
     image: postgres:15
     container_name: devops-db
-    environment:
-      - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=password123
-      - POSTGRES_DB=devopsdb
+    env_file:
+      - .env
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -27,3 +23,4 @@ services:
 
 volumes:
   postgres_data:
+  
